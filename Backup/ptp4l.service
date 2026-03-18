@@ -1,0 +1,23 @@
+# /etc/systemd/system/ptp4l.service
+
+[Unit]
+Description=Precision Time Protocol (PTP) service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/ptp4l
+#ExecStart=/usr/local/sbin/ptp4l $OPTIONS
+ExecStart=/usr/local/sbin/ptp4l -f /etc/ptp4l.conf -2 -i eno12419 -m -S
+#ExecStart=/usr/local/sbin/ptp4l -f /root/PTP_Debug/ptp4l_benetel.cfg -2 -i eno12399 -m -S
+#ExecStart=/usr/bin/taskset -c 3 /usr/sbin/phc2sys -s eno12429 -c CLOCK_REALTIME -O 0 -m
+
+
+Restart=on-failure
+StandardOutput=journal
+StandardError=journal
+
+
+[Install]
+WantedBy=multi-user.target

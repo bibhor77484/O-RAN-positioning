@@ -1,0 +1,3 @@
+# /etc/sysconfig/phc2sys
+
+OPTIONS="-s eno12419 -w -R 0 -f /etc/ptp4l.conf"

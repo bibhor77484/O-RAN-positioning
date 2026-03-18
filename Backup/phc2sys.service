@@ -1,0 +1,35 @@
+# /etc/systemd/system/phc2sys.service
+
+[Unit]
+Description=Synchronize system clock or PTP hardware clock (PHC)
+#After=ntpdate.service ptp4l.service
+After=ptp4l.service
+#MSH
+Requires=ptp4l.service
+
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/sysconfig/phc2sys
+#ExecStart=/usr/local/sbin/phc2sys $OPTIONS
+#ExecStart=/usr/local/sbin/phc2sys -s eno12399 -c
+#ExecStart=/usr/local/sbin/phc2sys -s eno12399 -c
+ExecStart=/usr/local/sbin/phc2sys -s eno12419 -c CLOCK_REALTIME -O 0 -m
+#OPTIONS="-a -r -r -n 24 -m"
+#ExecStart=/usr/bin/taskset -c 3 /usr/sbin/phc2sys $OPTIONS
+#ExecStart=/usr/bin/taskset -c 3 /usr/sbin/phc2sys -a -r -r -n 24 -m
+#ExecStart=/usr/sbin/phc2sys -s eno12429 -c CLOCK_REALTIME -O 0 -m
+
+#ExecStart=/usr/bin/taskset -c 3 /usr/sbin/phc2sys -s eno12409 -c CLOCK_REALTIME -O 0 -m
+
+#ExecStart=/usr/bin/taskset -c 3 /usr/sbin/phc2sys -s eno12399 -c CLOCK_REALTIME -O 0 -m
+#ExecStart=/usr/bin/taskset -c 3 /usr/sbin/phc2sys -s eno12399 -c CLOCK_REALTIME -O 0 -m
+
+
+Restart=on-failure
+
+
+#ExecStart=/usr/local/sbin/phc2sys -f /etc/ptp4l.conf -2 -s eno12429 -m
+
+[Install]
+WantedBy=multi-user.target

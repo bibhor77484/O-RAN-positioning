@@ -1,0 +1,5 @@
+1. Train a neural network that provides a confidence metric for the estimated transmit delay and subsequent pseudorange based on the SINR, transmit delay and other parameters from the 5G signal
+
+2. Based on the confidence metric, we can track the UE position
+
+3. One way of doing that can be using Kalman filter. In that case, the confidence metric provided by the neural network would be the error covariance of the measurement.
